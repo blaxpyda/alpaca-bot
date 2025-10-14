@@ -1,0 +1,3 @@
+ERROR: 2025/10/03 22:24:09 logger.go:35: Failed to calculate balances: Get "https://paper-api.alpaca.markets/v2/account": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+ERROR: 2025/10/06 16:08:46 logger.go:35: Failed to calculate PnL: Get "https://paper-api.alpaca.markets/v2/account": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+ERROR: 2025/10/10 15:20:06 logger.go:35: Failed to calculate PnL: Get "https://paper-api.alpaca.markets/v2/account": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
