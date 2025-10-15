@@ -2,39 +2,42 @@ package repository
 
 import (
 	"github.com/alpacahq/alpaca-trade-api-go/v3/alpaca"
+	"thugcorp.io/alpaca/logger"
 	"thugcorp.io/alpaca/models"
 )
 
-// AlpacaClient abstracts the subset of the alpaca client used by the repository.
-type AlpacaClient interface {
-	GetAccount() (*alpaca.Account, error)
-}
 
 type AccountRepository interface {
 	// Define methods for account repository
 	GetAccountInfo() (models.Account, error)
+
 }
 
 type accountRepo struct {
 	// Define fields for account repository
-	client AlpacaClient
+	alpaca.Client
+	*logger.Logger
 }
 
-func NewAccountRepo(client AlpacaClient) AccountRepository {
+func NewAccountRepo(client *alpaca.Client, logger *logger.Logger) AccountRepository {
 	return &accountRepo{
-		client: client,
+		Client: *client,
+		Logger: logger,
 	}
 }
 
 func (r *accountRepo) GetAccountInfo() (models.Account, error) {
-	acct, err := r.client.GetAccount()
+	acct, err := r.Client.GetAccount()
 	if err != nil {
+		r.Logger.Error("Failed to get account information", err)
 		return models.Account{}, err
 	}
 
+
 	// Check if account is restricted
 	if acct.TradingBlocked {
-		println("Account is restricted from trading.")
+		r.Logger.Error("Account is restricted from trading", nil)
+		return models.Account{}, nil 
 	}
 	return models.Account{
 		ID:                    acct.ID,

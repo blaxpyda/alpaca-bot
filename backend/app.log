@@ -1,3 +1,12 @@
 ERROR: 2025/10/03 22:24:09 logger.go:35: Failed to calculate balances: Get "https://paper-api.alpaca.markets/v2/account": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
 ERROR: 2025/10/06 16:08:46 logger.go:35: Failed to calculate PnL: Get "https://paper-api.alpaca.markets/v2/account": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
 ERROR: 2025/10/10 15:20:06 logger.go:35: Failed to calculate PnL: Get "https://paper-api.alpaca.markets/v2/account": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+ERROR: 2025/10/15 18:45:46 logger.go:35: Failed to decode orders:: json: cannot unmarshal object into Go value of type []models.Order
+ERROR: 2025/10/15 18:48:15 logger.go:35: Failed to decode orders:: json: cannot unmarshal object into Go value of type []models.Order
+ERROR: 2025/10/15 18:50:43 logger.go:35: Failed to decode orders:: json: cannot unmarshal object into Go value of type []models.Order
+ERROR: 2025/10/15 18:52:30 logger.go:35: Failed to decode orders:: json: cannot unmarshal object into Go value of type []models.Order
+ERROR: 2025/10/15 19:14:08 logger.go:35: Failed to decode orders:: json: cannot unmarshal object into Go value of type []models.Order
+ERROR: 2025/10/15 19:14:14 logger.go:35: Failed to decode orders:: json: cannot unmarshal object into Go value of type []models.Order
+ERROR: 2025/10/15 19:17:23 logger.go:35: Failed to decode orders:: json: cannot unmarshal object into Go value of type []models.Order
+ERROR: 2025/10/15 19:20:00 logger.go:35: Failed to decode orders:: json: cannot unmarshal object into Go value of type []models.AllOrdersResponse
+ERROR: 2025/10/15 19:28:39 logger.go:35: Failed to decode orders:: json: cannot unmarshal object into Go value of type []models.AllOrdersResponse

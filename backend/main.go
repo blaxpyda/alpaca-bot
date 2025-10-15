@@ -41,7 +41,9 @@ func main() {
 	})
 
 	// Initialise repositories, services, and handlers here
-	accountRepo := repository.NewAccountRepo(client)
+	accountRepo := repository.NewAccountRepo(client, logInstance)
+	orderRepo := repository.NewOrderRepo(logInstance)
+	orderHandler := appHandlers.NewOrderHandler(orderRepo, logInstance)
 	accountService := services.NewAccountService(accountRepo)
 	accountHandler := appHandlers.NewAccountHandler(accountRepo, accountService)
 
@@ -54,6 +56,15 @@ func main() {
 	// Account routes
 	api.HandleFunc("/account", accountHandler.GetAccountInfo).Methods("GET")
 	api.HandleFunc("/balances", accountHandler.GetPnL).Methods("GET")
+
+	// Order routes
+	api.HandleFunc("/orders", orderHandler.CreateOrder).Methods("POST")
+	api.HandleFunc("/orders", orderHandler.GetAllOrders).Methods("GET")
+	api.HandleFunc("/orders", orderHandler.DeleteAllOrders).Methods("DELETE")
+	api.HandleFunc("/orders/client", orderHandler.GetOrderByClientId).Methods("GET")
+	api.HandleFunc("/orders/{id}", orderHandler.GetOrderById).Methods("GET")
+	api.HandleFunc("/orders/{id}", orderHandler.ReplaceOrderById).Methods("PUT")
+	api.HandleFunc("/orders/{id}", orderHandler.DeleteOrderById).Methods("DELETE")
 
 	// Setup CORS
 	corsHandler := handlers.CORS(
