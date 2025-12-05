@@ -1,0 +1,72 @@
+services:
+  - type: web
+    name: alpaca-bot
+    runtime: go
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: ENV
+        value: prod
+      - key: CSRF_AUTH_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: APCA_API_KEY_ID
+        sync: false
+      - key: APCA_API_SECRET_KEY
+        sync: false
+      - key: APCA_API_BASE_URL
+        value: https://paper-api.alpaca.markets
+      - key: SESSION_SECURE_COOKIES
+        value: "true"
+    buildCommand: go build -o ./tmp/main ./...
+    startCommand: ./tmp/main
+    healthCheckPath: /
+
+databases:
+  - name: alpaca-bot-db
+name: Render
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.x"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run render
+        run: |
+          if [ -f scripts/render.py ]; then
+            python scripts/render.py
+          elif [ -f render.py ]; then
+            python render.py
+          else
+            echo "No render script found. Add scripts/render.py or render.py to run rendering."
+            exit 1
+          fi
+
+      - name: Upload rendered artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-output
+          path: |
+            output/
+            dist/
+            rendered/
+            bin/
+            ./render
+            ./render.exe
