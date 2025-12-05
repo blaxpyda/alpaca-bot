@@ -1,0 +1,2 @@
+ERROR: 2025/11/22 02:16:05 logger.go:35: Failed to get account: request is not authorized (HTTP 401, Code 40110000)
+ERROR: 2025/11/22 02:16:05 logger.go:35: Error retrieving account: request is not authorized (HTTP 401, Code 40110000)
